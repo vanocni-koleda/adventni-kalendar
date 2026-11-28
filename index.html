@@ -220,6 +220,19 @@ box-shadow:0 8px 18px #0000002e,inset 0 0 40px #c9a86a55;font:italic 500 18px/1.
 .letter .sig::before{content:"— "}
 .ask{background:#fff6dc;border-left:5px solid var(--glow2);border-radius:12px;padding:14px 18px}
 .ask b{display:block;margin-bottom:4px;color:#8a5a0a}
+.tnote{margin-top:18px;border-radius:12px;background:#eef3fb;border-left:5px solid #2b84c9}
+.tnote summary{cursor:pointer;padding:12px 16px;font-weight:700;color:#1e5a8c;min-height:44px;list-style:none;display:flex;align-items:center;gap:8px}
+.tnote summary::-webkit-details-marker{display:none}
+.tnote summary::before{content:"▸";transition:transform .2s}
+.tnote[open] summary::before{transform:rotate(90deg)}
+.tnote p{margin:0;padding:0 16px 14px;font-size:15px;line-height:1.5}
+.pickimg{margin:16px 0 0;border-radius:14px;overflow:hidden;background:#f5f6fa}
+.pickimg img{display:block;width:100%}
+.pickq{margin-top:16px}
+.pickrow{display:flex;gap:10px;margin-top:8px;align-items:center}
+#pickIn{width:64px;height:52px;text-align:center;font:800 26px "Hanken Grotesk",sans-serif;text-transform:uppercase;border-radius:12px;border:2px solid #d8dbe6;color:#1d1d2b;background:#fff}
+#pickIn:focus{outline:none;border-color:#f0a23e}
+.pickq .pfb{margin-top:10px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .by{margin-top:22px;padding-top:14px;border-top:1px solid #e4e6ee;font-size:15px;color:#5b5f73}
 .lnk{background:none;border:0;padding:0;font:inherit;color:var(--cink);font-weight:700;text-decoration:underline;cursor:pointer;min-height:auto}
@@ -291,12 +304,12 @@ const SIGNS=['Scrooge a Marley','Duchové Vánoc','Scroogeova proměna'];
 const HOUSE=['#6b3b48','#3d5168','#3a3946'];
 // r: pdf = pracovní list, app = online aplikace; u: odkaz (zatím prázdný)
 const T=[
-{a:'J',m:5,r:'app',t:'Kdo je kdo?',q:'Přiřaď jména postav k jejich popisům: Ebenezer Scrooge, Jacob Marley, Bob Cratchit, Malý Tim a synovec Fred.'},
+{"a": "L", "m": 15, "r": "none", "au": 2, "t": "Kdo je pravý Ebenezer Scrooge?", "q": "Celý advent nás bude provázet jeden pán: Ebenezer Scrooge. Ale jak vlastně vypadá? Pozorně si přečti popis na obrázku a najdi toho pravého.", "pick": {"img": "materialy/01", "ans": "f", "more": [["Bonusový úkol 1", "Teď už víš, jak Scrooge vypadá. Zkus o něm zjistit víc: Kdo ho vymyslel? Čím se živil? A proč ho nikdo neměl rád?"], ["Bonusový úkol 2", "Vyber si jinou postavu z obrázku a popiš ji. Spolužáci budou hádat, koho myslíš."]]}},
 {a:"L",m:5,r:"app",au:3,u:"https://learningapps.org/watch?v=p0bk6504j23",bl:"Poskládat úryvek",t:"Návštěva z minulosti",q:"Scroogeův společník Jacob Marley je už sedm let mrtvý. Přesto se jednoho večera Scrooge dočká nečekané návštěvy. Úryvek z knihy se ale rozsypal. Poskládej ho ve správném pořadí a zjisti, co se stalo."},
 {a:'J',m:5,r:'pdf',t:'Lakomý, skoupý, držgrešle',q:'Najdi co nejvíc slov, kterými se dá říct, že je někdo lakomý. Která z nich jsou spisovná a která hovorová?'},
 {"a": "T", "m": 15, "r": "none", "au": 4, "t": "Troje dveře", "q": "Marley varoval Scrooge, že ho navštíví tři duchové. Představ si, že stojíš před třemi dveřmi. Vyber si jedny a vymysli, co by duch za nimi Scroogeovi ukázal a co by si díky tomu mohl uvědomit.", "doors": [["Duch minulých Vánoc", "#8a4a5c"], ["Duch současných Vánoc", "#3d6a8f"], ["Duch budoucích Vánoc", "#4a4858"]]},
 {"a": "J", "m": 15, "r": "none", "au": 4, "t": "Návštěva Ducha minulých Vánoc", "q": "Přečti si úryvek. Schovalo se v něm pět pravopisných chyb. Klikni na slovo, ve kterém je podle tebe chyba, a napiš ho správně.", "proofTitle": "Duch minulých Vánoc", "proof": "Scrooge ležel v posteli a přemýšlel nad varováním svého bývalého společníka Jacoba Marleyho, který mu předpověděl, že ho navštíví tři duchové. Vtom se v pokoji rozsvítilo a závěsy u Scroogeovy postele se rozhrnuli. Scrooge se posadil a spatřil podivného návštěvníka. Byl malý jako dítě a měl bílé vlasi jako stařec, ale v obličeji neměl jedinou vrásku. Z temene mu vycházelo jasné světlo. Scrooge se zeptal, jestli je to duch, kterého očekával. „Jsem Duch minulých Vánoc. Ukážu ti, jaké byly tvoje vánoce, když jsi byl malý,“ odpověděl návštěvník. Pak ho duch jemně uchopil za paži a společně prošli zdí. Ocitli se na zasněžené cestě mezi poli a Scrooge hned poznal kraj, kde vyrůstal. Cesta je zavedla ke staré škole. Duch mu řekl, že uvnitř zůstal chlapec, na kterého jeho kamarádi zapoměli. Prošli chodbou do ponuré učebny s řadami prázdných lavic. U dohasínajícího ohně seděl osamělí chlapec a četl si. Scrooge se posadil na lavici a rozplakal se. V osamělém chlapci poznal sám sebe.", "hint": "<b>Na co se zaměřit:</b><ul><li>shoda přísudku s podmětem</li><li>koncovky podstatných a přídavných jmen</li><li>velká písmena v názvech svátků</li><li>psaní skupiny mě/mně</li></ul>", "errors": {"rozhrnuli": ["rozhrnuly", "Shoda přísudku s podmětem: podmět „závěsy“ je rodu mužského neživotného, proto píšeme -y."], "vlasi": ["vlasy", "Slovo „vlas“ skloňujeme podle vzoru hrad, v 1. pádě množného čísla má koncovku -y."], "vánoce": ["Vánoce", "Vánoce jsou název svátku, proto je píšeme s velkým písmenem."], "zapoměli": ["zapomněli", "Sloveso zapomenout má v kořeni -mn-, proto píšeme zapomněli."], "osamělí": ["osamělý", "Přídavné jméno „osamělý“ se řídí vzorem mladý. U chlapce (1. pád jednotného čísla rodu mužského) má koncovku -ý."]}},
-{a:'J',m:5,r:'pdf',t:'„Nesmysl!“ řekl Scrooge',q:'Přepiš rozhovor Scrooge se synovcem a doplň správně interpunkci v přímé řeči.'},
+{"a": "L", "m": 5, "r": "app", "au": 2, "u": "https://www.jigidi.com/cs/solve/84ne7syz/scrooge-a-belle/", "bl": "Složit puzzle", "t": "Co si za peníze nekoupíš?", "q": "Dnes pro tebe máme puzzle. Slož obrázek a zamysli se nad otázkou, která se po doskládání objeví.", "tn": "Aktivita je v online nástroji Jigidi, ve kterém můžete z jakéhokoli obrázku vytvořit puzzle a přidat k němu otázku, která se zobrazí po dokončení. Po složení se žáci seznámí se Scroogeovou snoubenkou Belle, která ho opustila kvůli jeho lásce k penězům, a zamyslí se, které věci mají nevyčíslitelnou hodnotu, přestože nestojí ani korunu."},
 {a:'S',m:15,r:'pdf',t:'Dopis malému Ebenezerovi',q:'Duch minulých Vánoc ukáže Scroogeovi, jak o Vánocích sedí jako chlapec sám ve škole. Napiš malému Ebenezerovi dopis.'},
 {a:'L',m:15,r:'pdf',t:'Fezziwig, nebo Scrooge?',q:'Porovnej starého Fezziwiga a Scrooge jako zaměstnavatele. V čem se liší a v čem jsou si podobní? Vyplň Vennův diagram.'},
 {a:'J',m:5,r:'app',t:'Slovní druhy pod stromečkem',q:'Roztřiď slova z vánoční ukázky podle slovních druhů.'},
@@ -369,6 +382,7 @@ function openTask(d){
   let acro='';if(x.acro){let saved={};try{saved=JSON.parse(localStorage.getItem('koleda26-acro')||'{}')}catch(e){}
     acro=`<div class="acro">${[...x.acro].map((ch,k)=>`<label class="arow"><span class="al">${ch}</span><input data-k="${k}" value="${(saved[k]||'').replace(/"/g,'&quot;')}" placeholder="slovo nebo věta…" aria-label="Písmeno ${ch}"></label>`).join('')}</div><div class="acts"><button class="btn gold" id="acroDone">Hotovo</button></div><div class="acro-msg" id="acroMsg" role="status"></div><div id="acroOut"></div>`}
   show(`<div class="mhead"><span class="num">${x.d}</span><div><span class="eb">${x.d}. prosince</span><h2 id="mt">${x.t}</h2></div></div>${x.letter?`<div class="letter"><p>${x.letter}</p><p class="sig">Ebenezer Scrooge</p></div>`:''}${x.box?`<div class="ask"><b>A teď ještě něco pro tebe</b><p class="task">${x.q}</p></div>`:`<p class="task">${x.q}</p>`}${steps}${ghosts}${acro}${specialHTML(x)}${acts?`<div class="acts">${acts}</div>`:''}
+  ${x.tn?`<details class="tnote"><summary>Poznámka pro učitele</summary><p>${x.tn}</p></details>`:''}
   <div class="by">Úkol připravila <button class="lnk" data-au="${x.au}">${a.n}</button></div>`,'hh');
   document.querySelectorAll('.acro input').forEach(inp=>inp.addEventListener('input',()=>{const o={};document.querySelectorAll('.acro input').forEach(i=>o[i.dataset.k]=i.value);try{localStorage.setItem('koleda26-acro',JSON.stringify(o))}catch(e){}}));
   if(x.acro)acroSetup(x.acro);
@@ -523,8 +537,26 @@ function proofSetup(x){
   });
   $('pGive').addEventListener('click',()=>finish(true));
 }
-function specialHTML(x){return x.yn?ynHTML(x):x.diamond?diaHTML(x):x.doors?doorHTML(x):x.proof?proofHTML(x):''}
-function specialSetup(x){if(x.yn)ynSetup(x);if(x.diamond)diaSetup(x);if(x.doors)doorSetup(x);if(x.proof)proofSetup(x)}
+/* --- 1: kdo je pravý Scrooge --- */
+function pickHTML(x){return `<figure class="pickimg"><img id="pickImg" alt="Popis Ebenezera Scrooge a postavy označené písmeny"></figure>
+  <div class="pickq"><label for="pickIn"><b>Který je pravý Ebenezer Scrooge?</b> Napiš písmeno:</label>
+  <div class="pickrow"><input id="pickIn" maxlength="1" autocomplete="off" aria-label="Písmeno"><button class="btn gold" id="pickBtn">Zkontrolovat</button></div>
+  <div class="pfb" id="pickFb" hidden></div><div id="pickMore"></div></div>`}
+function pickSetup(x){
+  const P=x.pick,img=$('pickImg'),alts=['.png','.jpg','.jpeg','.PNG','.JPG'].map(e=>P.img+e);let k=0;
+  img.addEventListener('error',()=>{k++;if(k<alts.length)img.src=alts[k];else img.closest('figure').remove()});img.src=alts[0];
+  let tries=0;const fb=$('pickFb'),inp=$('pickIn');
+  const win=shown=>{fb.hidden=false;fb.className='pfb g';fb.innerHTML=shown?`<b>Správná odpověď je ${P.ans.toUpperCase()}.</b>`:`<b>Správně! 🎉</b> Ebenezer Scrooge je opravdu ${P.ans.toUpperCase()}.`;
+    inp.disabled=true;$('pickBtn').remove();$('pickMore').innerHTML=P.more.map(([h,t])=>`<div class="ask" style="margin-top:12px"><b>${h}</b><p class="task">${t}</p></div>`).join('')};
+  const go=()=>{const v=inp.value.trim().toLowerCase();if(!v){fb.hidden=false;fb.className='pfb n';fb.textContent='Napiš nejdřív písmeno.';return}
+    if(v===P.ans){win(false);return}
+    tries++;fb.hidden=false;fb.className='pfb h';
+    fb.innerHTML=`<b>Tohle není on.</b> Přečti si popis ještě jednou a hledej podrobnosti, které musí sedět všechny.${tries>=2?' <button class="lnk" id="pickShow">Ukázat řešení</button>':''}`;
+    inp.select();const sh=$('pickShow');if(sh)sh.addEventListener('click',()=>win(true))};
+  $('pickBtn').addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+}
+function specialHTML(x){return x.pick?pickHTML(x):x.yn?ynHTML(x):x.diamond?diaHTML(x):x.doors?doorHTML(x):x.proof?proofHTML(x):''}
+function specialSetup(x){if(x.pick)pickSetup(x);if(x.yn)ynSetup(x);if(x.diamond)diaSetup(x);if(x.doors)doorSetup(x);if(x.proof)proofSetup(x)}
 const FIRST={A:'AÁ',E:'EÉĚ',O:'OÓ',D:'DĎ',I:'IÍ',U:'UÚŮ',C:'CČ',R:'RŘ',S:'SŠ',T:'TŤ',Z:'ZŽ',N:'NŇ',Y:'YÝ'};
 function acroSetup(word){
   const done=$('acroDone');if(!done)return;
@@ -563,7 +595,7 @@ function acroPng(word,lines){
   c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='akrostich-koleda.png';document.body.appendChild(a);a.click();a.remove()});
 }
 function shuffle(arr){const r=arr.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
-const PLAN=[[1, "út", "Seznámení se Scroogem: popis postavy"], [2, "st", "Přesvědč Scrooge: argumentace a práce s úvodní ukázkou"], [3, "čt", "Setkání s Jacobem Marleyem: řazení textu"], [4, "pá", "Troje dveře: předvídání děje"], [5, "so", "Setkání s Duchem minulých Vánoc: hledání pravopisných chyb v ukázce a vzkaz malému Scroogeovi"], [6, "ne", "Co si za peníze nekoupíš? Online puzzle a otázka k zamyšlení"], [7, "po", "Najdi někoho, kdo…: aktivita do třídnické hodiny"], [8, "út", "Rozmluvená postavička ducha: digitální tip (Chatterpix)"], [9, "st", "Psaní velkých písmen: pravopisná rychlovka online"], [10, "čt", "Frazémy o penězích, bohatství a chudobě: online kvíz"], [11, "pá", "Metoda ledovce: co se skrývá za Scroogeovým chováním"], [12, "so", "Kdyby duch Vánoc přišel za tebou: kreslení a tvůrčí psaní"], [13, "ne", "Koleda za dveřmi: poslech koledy a zastaralá slova"], [14, "po", "Cituj – kresli – vysvětli: návštěva u Cratchitových, poslech audioknihy"], [15, "út", "Emoční detektiv: přiřazování situací z příběhu k emocím (online)"], [16, "st", "Očím se nedá vždy věřit: co o posledním duchovi opravdu víme a co si jen domýšlíme (online třídění)"], [17, "čt", "Scrooge na titulních stranách: novinová zpráva"], [18, "pá", "Filtrační nálevka: Co je smyslem Vánoc? (skupinová práce)"], [19, "so", "Scroogeův tajný vzkaz: šifra"], [20, "ne", "Předvánoční zastavení: osobní reflexe"], [21, "po", "Scroogeova proměna: báseň diamant"], [22, "út", "Akrostich KOLEDA: tvůrčí psaní"], [23, "st", "Kdo napsal Vánoční koledu? Text o autorovi a porozumění textu"], [24, "čt", "Vzkaz od Scrooge: moudro a přání"]];
+const PLAN=[[1, "út", "Kdo je pravý Ebenezer Scrooge? Hledání postavy podle popisu (správně je f) a bonusové úkoly: zjistit o Scroogeovi víc, popsat jinou postavu a nechat spolužáky hádat"], [2, "st", "Přesvědč Scrooge: argumentace a práce s úvodní ukázkou"], [3, "čt", "Setkání s Jacobem Marleyem: řazení textu"], [4, "pá", "Troje dveře: předvídání děje"], [5, "so", "Setkání s Duchem minulých Vánoc: hledání pravopisných chyb v ukázce a vzkaz malému Scroogeovi"], [6, "ne", "Co si za peníze nekoupíš? Online puzzle a otázka k zamyšlení"], [7, "po", "Najdi někoho, kdo…: aktivita do třídnické hodiny"], [8, "út", "Rozmluvená postavička ducha: digitální tip (Chatterpix)"], [9, "st", "Psaní velkých písmen: pravopisná rychlovka online"], [10, "čt", "Frazémy o penězích, bohatství a chudobě: online kvíz"], [11, "pá", "Metoda ledovce: co se skrývá za Scroogeovým chováním"], [12, "so", "Kdyby duch Vánoc přišel za tebou: kreslení a tvůrčí psaní"], [13, "ne", "Koleda za dveřmi: poslech koledy a zastaralá slova"], [14, "po", "Cituj – kresli – vysvětli: návštěva u Cratchitových, poslech audioknihy"], [15, "út", "Emoční detektiv: přiřazování situací z příběhu k emocím (online)"], [16, "st", "Očím se nedá vždy věřit: co o posledním duchovi opravdu víme a co si jen domýšlíme (online třídění)"], [17, "čt", "Scrooge na titulních stranách: novinová zpráva"], [18, "pá", "Filtrační nálevka: Co je smyslem Vánoc? (skupinová práce)"], [19, "so", "Scroogeův tajný vzkaz: šifra"], [20, "ne", "Předvánoční zastavení: osobní reflexe"], [21, "po", "Scroogeova proměna: báseň diamant"], [22, "út", "Akrostich KOLEDA: tvůrčí psaní"], [23, "st", "Kdo napsal Vánoční koledu? Text o autorovi a porozumění textu"], [24, "čt", "Vzkaz od Scrooge: moudro a přání"]];
 function openTeachers(){
   const row=([d,w,t])=>`<li class="${w==='so'||w==='ne'?'we':''}"><span class="pd">${d}. 12.</span><span class="pw">${w}</span><span class="pt">${t||'<i>připravujeme</i>'}</span></li>`;
   show(`<h2 id="mt">Pro učitele</h2>
