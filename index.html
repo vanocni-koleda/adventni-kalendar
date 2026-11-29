@@ -118,6 +118,7 @@ background:radial-gradient(circle,#ffffff4d 0 1px,transparent 1.6px) 0 0/38px 44
 .pd{font-weight:700;white-space:nowrap}
 .pw{color:#5b5f73}
 .pt i{color:#8b8fa3}
+.tday{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;background:#fff6dc;color:#8a5a0a;font-size:13px;font-weight:700;white-space:nowrap}
 .pnote{margin:10px 0 0;font-size:14px;color:#5b5f73}
 .ghosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
 .ghost{border-radius:14px;padding:14px;background:#f5f6fa;border-top:5px solid var(--gc);display:flex;flex-direction:column;gap:6px}
@@ -595,7 +596,7 @@ function acroPng(word,lines){
   c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='akrostich-koleda.png';document.body.appendChild(a);a.click();a.remove()});
 }
 function shuffle(arr){const r=arr.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
-const PLAN=[[1, "út", "Kdo je pravý Ebenezer Scrooge? Hledání postavy podle popisu (správně je f) a bonusové úkoly: zjistit o Scroogeovi víc, popsat jinou postavu a nechat spolužáky hádat"], [2, "st", "Přesvědč Scrooge: argumentace a práce s úvodní ukázkou"], [3, "čt", "Setkání s Jacobem Marleyem: řazení textu"], [4, "pá", "Troje dveře: předvídání děje"], [5, "so", "Setkání s Duchem minulých Vánoc: hledání pravopisných chyb v ukázce a vzkaz malému Scroogeovi"], [6, "ne", "Co si za peníze nekoupíš? Online puzzle a otázka k zamyšlení"], [7, "po", "Najdi někoho, kdo…: aktivita do třídnické hodiny"], [8, "út", "Rozmluvená postavička ducha: digitální tip (Chatterpix)"], [9, "st", "Psaní velkých písmen: pravopisná rychlovka online"], [10, "čt", "Frazémy o penězích, bohatství a chudobě: online kvíz"], [11, "pá", "Metoda ledovce: co se skrývá za Scroogeovým chováním"], [12, "so", "Kdyby duch Vánoc přišel za tebou: kreslení a tvůrčí psaní"], [13, "ne", "Koleda za dveřmi: poslech koledy a zastaralá slova"], [14, "po", "Cituj – kresli – vysvětli: návštěva u Cratchitových, poslech audioknihy"], [15, "út", "Emoční detektiv: přiřazování situací z příběhu k emocím (online)"], [16, "st", "Očím se nedá vždy věřit: co o posledním duchovi opravdu víme a co si jen domýšlíme (online třídění)"], [17, "čt", "Scrooge na titulních stranách: kvíz o novinových titulcích"], [18, "pá", "Filtrační nálevka: Co je smyslem Vánoc? (skupinová práce)"], [19, "so", "Scroogeův tajný vzkaz: tři šifry, ze kterých žáci poskládají poselství"], [20, "ne", "Předvánoční zastavení: osobní reflexe"], [21, "po", "Scroogeova proměna: báseň diamant"], [22, "út", "Akrostich KOLEDA: tvůrčí psaní"], [23, "st", "Kdo napsal Vánoční koledu? Text o autorovi a porozumění textu"], [24, "čt", "Vzkaz od Scrooge: moudro a přání"]];
+const PLAN=[[1, "út", "Kdo je pravý Ebenezer Scrooge? Hledání postavy podle popisu"], [2, "st", "Přesvědč Scrooge: argumentace a práce s úvodní ukázkou"], [3, "čt", "Setkání s Jacobem Marleyem: řazení textu"], [4, "pá", "Troje dveře: předvídání děje"], [5, "so", "Setkání s Duchem minulých Vánoc: hledání pravopisných chyb v ukázce a vzkaz malému Scroogeovi"], [6, "ne", "Co si za peníze nekoupíš? Puzzle a diskuze"], [7, "po", "Najdi někoho, kdo…: aktivita do třídnické hodiny"], [8, "út", "Rozmluvená postavička ducha"], [9, "st", "Psaní velkých písmen: pravopisná rychlovka"], [10, "čt", "Frazémy o penězích, bohatství a chudobě: kvíz"], [11, "pá", "Metoda ledovce: co se skrývá za Scroogeovým chováním"], [12, "so", "Kdyby duch Vánoc přišel za tebou: kreslení a tvůrčí psaní"], [13, "ne", "Koleda za dveřmi: poslech koledy a zastaralá slova"], [14, "po", "Cituj – kresli – vysvětli: návštěva u Cratchitových, poslech audioknihy"], [15, "út", "Emoční detektiv: přiřazování situací z příběhu k emocím"], [16, "st", "Očím se nedá vždy věřit: co o posledním duchovi opravdu víme a co si jen domýšlíme (třídění)"], [17, "čt", "Scrooge na titulních stranách: kvíz o novinových titulcích"], [18, "pá", "Filtrační nálevka: Co je smyslem Vánoc? (skupinová práce)"], [19, "so", "Scroogeův tajný vzkaz: tři šifry, ze kterých žáci poskládají poselství"], [20, "ne", "Předvánoční zastavení: osobní reflexe"], [21, "po", "Scroogeova proměna: diamant"], [22, "út", "Akrostich KOLEDA"], [23, "st", "Kdo napsal Vánoční koledu? Text o autorovi a porozumění textu"], [24, "čt", "Vzkaz od Scrooge: moudro a přání"]];
 function openTeachers(){
   const row=([d,w,t])=>`<li class="${w==='so'||w==='ne'?'we':''}"><span class="pd">${d}. 12.</span><span class="pw">${w}</span><span class="pt">${t||'<i>připravujeme</i>'}</span></li>`;
   show(`<h2 id="mt">Pro učitele</h2>
@@ -618,10 +619,11 @@ function openTeachers(){
   </ul>
   <h3 class="th">Online nástroje v kalendáři</h3>
   <ul class="tl">
-   <li><b>LearningApps:</b> interaktivní cvičení (řazení, přiřazování, třídění), fungují bez přihlášení.</li>
-   <li><b>BookWidgets:</b> interaktivní pracovní listy s videem, otázkami a automatickou kontrolou.</li>
-   <li><b>Jigidi:</b> online puzzle z jakéhokoli obrázku, po složení se může zobrazit otázka k zamyšlení.</li>
-   <li><b>Chatterpix:</b> aplikace, ve které rozmluvíte obrázek vlastním hlasem.</li>
+   <li><b>LearningApps:</b> interaktivní cvičení (řazení, přiřazování, třídění), fungují bez přihlášení. <span class="tday">Dny 2, 9, 15 a 16</span></li>
+   <li><b>BookWidgets:</b> interaktivní pracovní listy s videem, otázkami a automatickou kontrolou. <span class="tday">Den 13</span></li>
+   <li><b>Jigidi:</b> online puzzle z jakéhokoli obrázku, po složení se může zobrazit otázka k zamyšlení. <span class="tday">Den 6</span></li>
+   <li><b>Chatterpix:</b> aplikace, ve které rozmluvíte obrázek vlastním hlasem. <span class="tday">Den 8</span></li>
+   <li><b>Canva AI:</b> s pomocí umělé inteligence v Canvě vytvoříte interaktivní kvíz nebo šifru, kterou žákům sdílíte jako webovou stránku. <span class="tday">Dny 17 a 19</span></li>
   </ul>
   <p class="pnote" style="margin-top:6px">Všechny nástroje můžete využít i ve svých hodinách.</p>
   <h3 class="th">Přehled všech 24 dní</h3>
